@@ -115,7 +115,7 @@ spec:
         expr: mktxp_system_update_available != 0
         for: 5m
         labels:
-          severity: info
+          severity: warning
         annotations:
           summary: "RouterOS update available on {{ `{{ $labels.routerboard_name }}` }}"
           description: "{{ `{{ $labels.newest_version }}` }} is available for {{ `{{ $labels.routerboard_name }}` }}."
