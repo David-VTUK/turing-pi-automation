@@ -29,10 +29,11 @@
       apiVersion: v1
       kind: Secret
       metadata:
-        name: azure-dns-secret
+        name: cloudflare-api-token-secret
         namespace: cert-manager
+      type: Opaque
       stringData:
-        azure_client_secret: "{{ azure_client_secret }}"
+        api-token: "{{ cloudflare_api_token }}"
 
 
 - name: Add cert-manager cluster issuer
@@ -51,16 +52,11 @@
             name: letsencrypt-prod
           solvers:
             - dns01:
-                azureDNS:
-                  clientID: "{{ azure_client_id }}"
-                  clientSecretSecretRef:
-                    name: azure-dns-secret
-                    key: azure_client_secret
-                  subscriptionID: "{{ azure_subscriptionID }}"
-                  tenantID: "{{ azure_tenantID }}"
-                  resourceGroupName: "{{ azure_resourceGroupName }}"
-                  hostedZoneName: "{{ azure_dns_zone }}"
-                  environment: AzurePublicCloud
+              cloudflare:
+                apiTokenSecretRef:
+                  name: cloudflare-api-token-secret
+                  key: api-token
+
 
 - name: Create directories for application files
   ansible.builtin.file:
