@@ -52,10 +52,10 @@
             name: letsencrypt-prod
           solvers:
             - dns01:
-              cloudflare:
-                apiTokenSecretRef:
-                  name: cloudflare-api-token-secret
-                  key: api-token
+                cloudflare:
+                  apiTokenSecretRef:
+                    name: cloudflare-api-token-secret
+                    key: api-token
 
 
 - name: Create directories for application files
