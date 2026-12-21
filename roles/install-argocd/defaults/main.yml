@@ -1,3 +1,3 @@
-argo_cd_version: "9.5.20"
+argo_cd_version: "10.20.12"
 argo_cd_namespace: "argocd"
 argo_cd_url: "argocd.lab.virtualthoughts.co.uk"
