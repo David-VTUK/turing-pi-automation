@@ -66,9 +66,5 @@ loki:
       labelValue: "true"
       searchNamespace: ALL # Watches kube-prometheus-stack and all other namespaces
 
-  # 5. Disable unused components
-  minio:
-    enabled: false
-
   gateway:
     enabled: true
