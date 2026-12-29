@@ -1,0 +1,53 @@
+apiVersion: opentelemetry.io/v1beta1
+kind: OpenTelemetryCollector
+metadata:
+  name: syslog-collector
+  namespace: opentelemetry-operator
+spec:
+  image: otel/opentelemetry-collector-contrib:0.167.0
+  ports:
+    - name: syslog-udp
+      port: 54526
+      targetPort: 54526
+      protocol: UDP
+  config:
+    receivers:
+      syslog:
+        udp:
+          listen_address: "0.0.0.0:54526"
+        protocol: rfc3164
+
+    processors:
+      memory_limiter:
+        check_interval: 1s
+        limit_percentage: 75
+        spike_limit_percentage: 15
+
+    exporters:
+      debug:
+        verbosity: normal
+
+    service:
+      pipelines:
+        logs:
+          receivers: [syslog]
+          processors: [memory_limiter]
+          exporters: [debug]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: UDPRoute
+metadata:
+  name: udproute-syslog
+  namespace: opentelemetry-operator
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io	
+      kind: Gateway
+      name: cilium-api-gateway
+      namespace: cilium
+      sectionName: udp-gateway
+  rules:
+    - backendRefs:
+      - name: syslog-collector-collector
+        port: 54526
+---

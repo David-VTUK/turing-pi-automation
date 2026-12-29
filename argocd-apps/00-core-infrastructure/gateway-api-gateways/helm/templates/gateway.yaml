@@ -25,3 +25,11 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: wildcard-tls-cert
+    - name: udp-gateway
+      protocol: UDP
+      port: 54526
+      allowedRoutes:
+        namespaces:
+          from: All
+        kinds:
+          - kind: UDPRoute
