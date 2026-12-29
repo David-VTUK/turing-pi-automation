@@ -47,12 +47,6 @@ loki:
         local:
           directory: /rules
       rule_path: /tmp/rules
-  sidecar:
-    rules:
-      enabled: true
-      label: loki_rule
-      labelValue: "true"
-      searchNamespace: ALL
     storage:
       type: s3
       bucketNames:
@@ -65,6 +59,12 @@ loki:
         secretAccessKey: "${AWS_SECRET_ACCESS_KEY}"
         endpoint: rustfs.lab.virtualthoughts.co.uk
         s3ForcePathStyle: true
+  sidecar:
+    rules:
+      enabled: true
+      label: loki_rule
+      labelValue: "true"
+      searchNamespace: ALL # Watches kube-prometheus-stack and all other namespaces
 
   # 5. Disable unused components
   minio:
