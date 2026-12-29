@@ -7,17 +7,17 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 7.3.0
+version: 22.8.1
 
 # This is the version number of the application being deployed. This version number should be
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
-appVersion: "7.3.0"
+appVersion: "22.8.1"
 
 # Note the above versions are version control for ArgoCD's internal templating
 # The version of the chart listed in dependencies is what the version of that chart that will be installed
 
 dependencies:
   - name: loki
-    version: 7.7.0
-    repository: https://grafana.github.io/helm-charts
+    version: 22.8.1
+    repository: oci://ghcr.io/grafana-community/helm-charts/

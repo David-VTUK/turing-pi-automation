@@ -52,7 +52,7 @@ loki:
       enabled: true
       label: loki_rule
       labelValue: "true"
-      searchNamespace: ALL # Watches kube-prometheus-stack and all other namespaces
+      searchNamespace: ALL
     storage:
       type: s3
       bucketNames:
