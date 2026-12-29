@@ -22,17 +22,25 @@ spec:
         check_interval: 1s
         limit_percentage: 75
         spike_limit_percentage: 15
-
+      resource/routeros:
+        attributes:
+          - key: service.name
+            value: routeros-syslog
+            action: upsert
     exporters:
       debug:
         verbosity: normal
+      otlp_http:
+        endpoint: http://loki-gateway.loki.svc.cluster.local:80/otlp
+        tls:
+          insecure: true
 
     service:
       pipelines:
         logs:
           receivers: [syslog]
-          processors: [memory_limiter]
-          exporters: [debug]
+          processors: [memory_limiter, resource/routeros]
+          exporters: [debug, otlp_http]
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: UDPRoute
