@@ -26,5 +26,5 @@ data:
             labels:
               severity: warning
             annotations:
-              summary: "RouterOS login failure on {{ $labels.hostname }}"
-              description: "User {{ $labels.user }} failed to log in to {{ $labels.hostname }} from {{ $labels.src_ip }} via {{ $labels.via }} ({{ $value }} time(s) in the last 5m)."
+              summary: "RouterOS login failure on {{ `{{ $labels.hostname }}` }}"
+              description: "User {{ `{{ $labels.user }}` }} failed to log in to {{ `{{ $labels.hostname }}` }} from {{ `{{ $labels.src_ip }}` }} via {{ `{{ $labels.via }}` }} ({{ `{{ $value }}` }} time(s) in the last 5m)."
