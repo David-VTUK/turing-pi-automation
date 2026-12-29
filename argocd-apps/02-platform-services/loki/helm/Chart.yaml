@@ -20,4 +20,4 @@ appVersion: "22.8.1"
 dependencies:
   - name: loki
     version: 22.8.1
-    repository: oci://ghcr.io/grafana-community/helm-charts/
+    repository: oci://ghcr.io/grafana-community/helm-charts
