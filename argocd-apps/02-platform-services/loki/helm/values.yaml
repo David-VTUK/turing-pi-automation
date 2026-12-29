@@ -40,6 +40,19 @@ loki:
       volume_enabled: true
     rulerConfig:
       enable_api: true
+      alertmanager_url: http://kube-prometheus-stack-alertmanager.kube-prometheus-stack.svc.cluster.local:9093
+      enable_alertmanager_v2: true
+      storage:
+        type: local
+        local:
+          directory: /rules
+      rule_path: /tmp/rules
+    sidecar:
+      rules:
+        enabled: true
+        label: loki_rule
+        labelValue: "true"
+        searchNamespace: ALL # Watches kube-prometheus-stack and all other namespaces
     storage:
       type: s3
       bucketNames:

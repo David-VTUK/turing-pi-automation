@@ -90,7 +90,7 @@ spec:
       # ==========================================
 
       - alert: MikroTikHighRXError
-        expr: increase(mktxp_interface_tx_error_total{name!="back-to-home-vpn"}[5m]) > 1
+        expr: increase(mktxp_interface_rx_error_total{name!="back-to-home-vpn"}[5m]) > 1
         for: 5m
         labels:
           severity: warning
@@ -119,24 +119,3 @@ spec:
         annotations:
           summary: "RouterOS update available on {{ `{{ $labels.routerboard_name }}` }}"
           description: "{{ `{{ $labels.newest_version }}` }} is available for {{ `{{ $labels.routerboard_name }}` }}."
-
-      # ==========================================
-      # Security
-      # ==========================================
-
-      - alert: RouterOSLoginFailure
-        expr: |
-          sum by (hostname, user, src_ip, via) (
-            count_over_time(
-              {service_name="routeros-syslog"}
-              |= "login failure"
-              | regexp `login failure for user (?P<user>\S+) from (?P<src_ip>\S+) via (?P<via>\S+)`
-              [5m]
-            )
-          ) > 0
-        for: 0m
-        labels:
-          severity: warning
-        annotations:
-          summary: "RouterOS login failure on {{ `{{ $labels.hostname }}` }}"
-          description: "User {{ `{{ $labels.user }}` }} failed to log in to {{ `{{ $labels.hostname }}` }} from {{ `{{ $labels.src_ip }}` }} via {{ `{{ $labels.via }}` }} ({{ `{{ $value }}` }} time(s) in the last 5m)."
