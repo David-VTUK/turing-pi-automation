@@ -1,7 +1,7 @@
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
-  name: mktxp-alerts
+  name: mktxp-log-rules
   namespace: kube-prometheus-stack
   labels:
     loki_rule: "true"
